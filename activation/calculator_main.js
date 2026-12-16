@@ -131,7 +131,7 @@ function enable_forms() {
     $('#id_submit_act').click(function() { submit_query('activation'); });
 
     // Support a delete button on each results div.
-    $('div[id=results]').on('click', '.delete-btn', function() {
+    $('div[id=results]').on('click', '.btn-delete', function() {
         // Find the closest .result parent and remove it from the DOM
         $(this).closest('.result').remove();
     });
@@ -201,10 +201,10 @@ function activation_table(act, cutoff) {
     var activity_header, activity_button;
     if (cutoff>0) {
         activity_header = 'Activity (&mu;Ci) above ' + cutoff.toExponential(4) + ' &mu;Ci';
-        activity_button = '<button class="activity_button no-print" onClick="show_cutoff(false);event.stopPropagation();">All</button>';
+        activity_button = '<button class="btn btn-activity no-print" onClick="show_cutoff(false);event.stopPropagation();">All</button>';
     } else if (CUTOFF>0) {
         activity_header = 'Activity (&mu;Ci)';
-        activity_button = '<button class="activity_button no-print" onClick="show_cutoff(true);event.stopPropagation();">&gt;'+CUTOFF.toExponential(4)+'&thinsp;&mu;Ci</button>';
+        activity_button = '<button class="btn btn-activity no-print" onClick="show_cutoff(true);event.stopPropagation();">&gt;'+CUTOFF.toExponential(4)+'&thinsp;&mu;Ci</button>';
     } else {
         activity_header = 'Activity (&mu;Ci)';
         activity_button = '';
@@ -279,7 +279,7 @@ function process_response(ldata) {
     var content = '<div class="result"><hr>\n';
 
     // Add the delete button to the results.
-    content += '<button class="delete-btn" aria-label="Delete this result" type="button">&times;</button>\n';
+    content += '<button class="btn btn-delete no-print" aria-label="Delete this result" type="button">&times;</button>\n';
 
     if (typeof act == 'undefined') {
         // do nothing if not returned
