@@ -59,7 +59,7 @@ p.disclaimer { color: darkred; font-size:1.2em; }
 
 div.cutoff { display: block; }
 div.nocutoff { display: none; }
-button.activity_button { float: right; }
+.btn-activity { float: right; }
 
 /* #wrapper {
     height: 100%;
@@ -171,8 +171,8 @@ dl.inline dd {
 .panel h3 { margin-top: -1em; margin-bottom: 0.3em; font-size: 1em; }
 .panel h3 .text { background: white; margin-left: 1em; padding: 0 0.3em 0 0.3em; }
 .panel { position: relative; }
-.panel .btn { position:absolute; right: 1em; top: 0.75em;}
-/* .panel .btn { position:absolute; top:1em; right:1em; } */
+.panel .btn-primary { position:absolute; right: 1em; top: 0.75em;}
+/* .panel .btn-primary { position:absolute; top:1em; right:1em; } */
 
 /* Keep constant baseline spacing even with superscript/subscript */
 sup, sub {
@@ -184,3 +184,52 @@ sup, sub {
 }
 sup { bottom: 1ex; }
 sub { top: .5ex; }
+
+/* delete button that appears in result div on hover and doesn't print */
+.result {
+    position: relative;
+    padding: 0.5rem;
+}
+
+.btn {
+    border: none;
+    border-radius: 4px;
+    background: #e0e0e0;
+    color: #333;
+    cursor: pointer;
+    line-height: 1;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-delete {
+    opacity: 0; /* Hidden by default */
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1.25rem;
+}
+
+.btn-delete:focus,
+.btn-delete:focus-visible {
+    opacity: 1;
+}
+
+/* Reveal on hover or keyboard focus */
+.result:hover .btn-delete,
+.result:focus-within .btn-delete {
+    opacity: 1;
+}
+
+.btn:hover {
+    background: #ff4d4d;
+    color: white;
+}
+
+/* Mobile / Touch: Always visible */
+@media (hover: none) {
+    .btn-delete {
+      opacity: 1;
+    }
+}

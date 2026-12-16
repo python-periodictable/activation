@@ -129,11 +129,17 @@ function enable_forms() {
     $("#id-activationForm").submit(function(event) {event.preventDefault();});
     $('#id_submit_scat').click(function() { submit_query('scattering'); });
     $('#id_submit_act').click(function() { submit_query('activation'); });
+
+    // Support a delete button on each results div.
+    $('div[id=results]').on('click', '.btn-delete', function() {
+        // Find the closest .result parent and remove it from the DOM
+        $(this).closest('.result').remove();
+    });
 }
 
 function submit_query(target){
     ACTIVE_BUTTON = target;
-    
+
     // activate the loader spinner:
     document.querySelector("div.loader").classList.remove("not-started");
 
@@ -195,10 +201,10 @@ function activation_table(act, cutoff) {
     var activity_header, activity_button;
     if (cutoff>0) {
         activity_header = 'Activity (&mu;Ci) above ' + cutoff.toExponential(4) + ' &mu;Ci';
-        activity_button = '<button class="activity_button no-print" onClick="show_cutoff(false);event.stopPropagation();">All</button>';
+        activity_button = '<button class="btn btn-activity no-print" onClick="show_cutoff(false);event.stopPropagation();">All</button>';
     } else if (CUTOFF>0) {
         activity_header = 'Activity (&mu;Ci)';
-        activity_button = '<button class="activity_button no-print" onClick="show_cutoff(true);event.stopPropagation();">&gt;'+CUTOFF.toExponential(4)+'&thinsp;&mu;Ci</button>';
+        activity_button = '<button class="btn btn-activity no-print" onClick="show_cutoff(true);event.stopPropagation();">&gt;'+CUTOFF.toExponential(4)+'&thinsp;&mu;Ci</button>';
     } else {
         activity_header = 'Activity (&mu;Ci)';
         activity_button = '';
@@ -271,6 +277,9 @@ function process_response(ldata) {
     var scat = ldata.scattering;
     var xscat = ldata.xray_scattering;
     var content = '<div class="result"><hr>\n';
+
+    // Add the delete button to the results.
+    content += '<button class="btn btn-delete no-print" aria-label="Delete this result" type="button">&times;</button>\n';
 
     if (typeof act == 'undefined') {
         // do nothing if not returned
