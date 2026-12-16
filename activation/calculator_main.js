@@ -129,11 +129,17 @@ function enable_forms() {
     $("#id-activationForm").submit(function(event) {event.preventDefault();});
     $('#id_submit_scat').click(function() { submit_query('scattering'); });
     $('#id_submit_act').click(function() { submit_query('activation'); });
+
+    // Support a delete button on each results div.
+    $('div[id=results]').on('click', '.delete-btn', function() {
+        // Find the closest .result parent and remove it from the DOM
+        $(this).closest('.result').remove();
+    });
 }
 
 function submit_query(target){
     ACTIVE_BUTTON = target;
-    
+
     // activate the loader spinner:
     document.querySelector("div.loader").classList.remove("not-started");
 
@@ -271,6 +277,9 @@ function process_response(ldata) {
     var scat = ldata.scattering;
     var xscat = ldata.xray_scattering;
     var content = '<div class="result"><hr>\n';
+
+    // Add the delete button to the results.
+    content += '<button class="delete-btn" aria-label="Delete this result" type="button">&times;</button>\n';
 
     if (typeof act == 'undefined') {
         // do nothing if not returned

@@ -184,3 +184,63 @@ sup, sub {
 }
 sup { bottom: 1ex; }
 sub { top: .5ex; }
+
+/* delete button that appears in result div on hover and doesn't print */
+.result {
+    position: relative;
+    padding: 0.5rem;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: none;
+    border-radius: 4px;
+    background: #f2f2f2;
+    color: #333;
+    cursor: pointer;
+    font-size: 1.25rem;
+    line-height: 1;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.delete-btn:focus {
+    opacity: 1;
+    outline: 2px solid #005fcc;
+    outline-offset: 2px;
+}
+
+.delete-btn:focus-visible {
+    opacity: 1;
+    outline: 2px solid #005fcc;
+    outline-offset: 2px;
+}
+
+/* Reveal on hover or keyboard focus */
+.result:hover .delete-btn,
+.result:focus-within .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    background: #ff4d4d;
+    color: white;
+}
+
+/* Ensure the control is never printed */
+@media print {
+    .delete-btn {
+        display: none !important;
+    }
+}
+
+/* Mobile / Touch: Always visible */
+@media (hover: none) {
+    .delete-btn {
+      opacity: 1;
+    }
+}
